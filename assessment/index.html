@@ -101,7 +101,7 @@ linear-gradient(0deg,#161616 0%,rgba(22,22,22,.6) 18%,rgba(22,22,22,0) 40%)}
 <h2 id="book-h" style="margin: 0; font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(44px, 6vw, 84px); line-height: 0.95; text-transform: uppercase">Book your <span class="metal-text">free call</span></h2>
 <p style="margin: 28px 0 0; max-width: 620px; color: #BDBDBD; font-size: 19px">Answer these first. You&rsquo;ll pick a time on the next page.</p>
 <form id="assess-form" action="https://formsubmit.co/mbcphysique@gmail.com" method="POST" style="margin-top: 48px; max-width: 720px; display: flex; flex-direction: column; gap: 20px">
-<input type="hidden" name="_subject" value="New free physique assessment request — MBC Physique">
+<input type="hidden" name="_subject" value="New free physique assessment request - MBC Physique">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_next" id="assess-next" value="https://calendly.com/mario-bastos95/mbc-physique-overview">
@@ -120,9 +120,18 @@ linear-gradient(0deg,#161616 0%,rgba(22,22,22,.6) 18%,rgba(22,22,22,0) 40%)}
 </div>
 </form>
 <script>
-document.getElementById('assess-form').addEventListener('submit',function(){
+document.getElementById('assess-form').addEventListener('submit',function(ev){
+ev.preventDefault();
+var f=ev.target,btn=f.querySelector('button[type=submit]');
 var n=document.getElementById('a-name').value.trim(),e=document.getElementById('a-email').value.trim();
-document.getElementById('assess-next').value='https://calendly.com/mario-bastos95/mbc-physique-overview?name='+encodeURIComponent(n)+'&email='+encodeURIComponent(e);
+var cal='https://calendly.com/mario-bastos95/mbc-physique-overview?name='+encodeURIComponent(n)+'&email='+encodeURIComponent(e);
+if(f.querySelector('[name=_honey]').value){return;}
+btn.disabled=true;btn.textContent='Opening booking...';
+var data={};new FormData(f).forEach(function(v,k){if(k!=='_next'&&k!=='_honey'&&k!=='_captcha')data[k]=v;});
+var go=function(){window.location.href=cal;};
+var t=setTimeout(go,4000);
+fetch('https://formsubmit.co/ajax/mbcphysique@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+.then(function(){clearTimeout(t);go();},function(){clearTimeout(t);go();});
 });
 </script>
 </div>
