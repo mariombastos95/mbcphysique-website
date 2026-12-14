@@ -256,9 +256,9 @@ details[open] .faq-plus{transform:rotate(45deg)}
 <h2 style="margin: 0 auto; font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(56px, 9vw, 140px); line-height: 1.06; text-transform: uppercase"><span style="display: block; color: #F4F4F4">Ready to start</span><span class="metal-text" style="display: inline-block; padding-right: 8px">your prep?</span></h2>
 <p style="margin: 36px auto 0; max-width: 520px; color: #BDBDBD; font-size: 19px">Spots are limited so every athlete gets full attention. Apply and I'll get back to you personally.</p>
 <p style="margin: 16px auto 0; max-width: 520px; color: #9A9A9A; font-size: 17px">Not ready to apply yet? <a href="../assessment/">Book a free physique assessment</a>.</p>
-<form action="https://formsubmit.co/mbcphysique@gmail.com" method="POST" style="margin: 56px auto 0; max-width: 640px; text-align: left; display: flex; flex-direction: column; gap: 20px">
-<input type="hidden" name="_subject" value="New coaching application — MBC Physique">
-<input type="hidden" name="_template" value="table">
+<form id="coaching-application" name="coaching-application" method="POST" action="/bodybuilding/" data-netlify="true" netlify-honeypot="bot-field" style="margin: 56px auto 0; max-width: 640px; text-align: left; display: flex; flex-direction: column; gap: 20px">
+<input type="hidden" name="form-name" value="coaching-application">
+<p style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="apply-name" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; color: #BDBDBD">Name</label>
@@ -278,6 +278,17 @@ details[open] .faq-plus{transform:rotate(45deg)}
 <a href="https://wa.link/jaza0n" class="ghost-btn" style="border: 1px solid #4A4A4A; color: #EFEFEF; text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; padding: 17px 36px">Reach out directly</a>
 </div>
 </form>
+<script>
+document.getElementById('coaching-application').addEventListener('submit',function(ev){
+ev.preventDefault();
+var f=ev.target,btn=f.querySelector('button[type=submit]');
+if(f.querySelector('[name=bot-field]').value){return;}
+btn.disabled=true;
+var done=function(ok){if(ok){var p=document.createElement('p');p.setAttribute('role','status');p.style.cssText='margin:48px auto 0;max-width:640px;padding:28px 32px;border:1px solid #3A3A3A;border-left:4px solid #D7141A;color:#EFEFEF;font-size:19px;text-align:left';p.textContent="Thanks, your application is in. I'll get back to you personally within 24 hours.";f.replaceWith(p);}else{f.submit();}};
+fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+.then(function(r){done(r.ok);},function(){done(false);});
+});
+</script>
 </div>
 </section>
 
