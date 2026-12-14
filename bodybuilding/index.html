@@ -41,6 +41,11 @@ details[open] .faq-plus{transform:rotate(45deg)}
 .lvl-dim img{filter:brightness(.78) contrast(1.05) saturate(.9)}
 @media (max-width:760px){.lvl,.lvl-r{flex-direction:column}.lvl-r{align-items:flex-end}.lvl-l{align-items:flex-start}.lvl+.lvl{margin-top:28px}.lvl-img{width:84%}.lvl-r .lvl-txt,.lvl-l .lvl-txt{margin:-70px 0 0;max-width:none;width:100%;text-align:left;padding:22px 22px 24px}.lvl-r .lvl-txt::before{right:auto;left:0}.lvl-txt::before{top:24px;height:36px}.lvl-t{font-size:34px}.lvl-p{font-size:16px}}
 
+.fa{display:flex;flex-wrap:wrap;align-items:center;gap:40px 72px}
+.fa-img{position:relative;flex:1 1 460px;min-width:0;max-width:540px;aspect-ratio:4/5;overflow:hidden}
+.fa-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block;filter:contrast(1.05) saturate(.9)}
+.fa-img::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(180deg,#161616 0%,#161616 8%,rgba(22,22,22,.9) 22%,rgba(22,22,22,.45) 36%,rgba(22,22,22,0) 50%),linear-gradient(0deg,#161616 0%,rgba(22,22,22,0) 24%),linear-gradient(90deg,#161616 0%,rgba(22,22,22,0) 18%,rgba(22,22,22,0) 82%,#161616 100%)}
+.fa-txt{flex:1 1 440px;min-width:0}
 </style>
 <link rel="canonical" href="https://mbcphysique.com/bodybuilding/">
 <meta property="og:url" content="https://mbcphysique.com/bodybuilding/">
@@ -82,6 +87,7 @@ details[open] .faq-plus{transform:rotate(45deg)}
 <a href="#coaching" style="color: #D6D6D6; text-decoration: none; padding: 12px 0">Coaching</a>
 <a href="#about" style="color: #D6D6D6; text-decoration: none; padding: 12px 0">About</a>
 <a href="#results" style="color: #D6D6D6; text-decoration: none; padding: 12px 0">Results</a>
+<a href="#free-assessment" style="color: #D6D6D6; text-decoration: none; padding: 12px 0">Free assessment</a>
 <a href="#faq" style="color: #D6D6D6; text-decoration: none; padding: 12px 0">FAQ</a><a href="#apply" class="metal-btn" style="text-decoration: none; padding: 11px 24px; font-weight: 700">Apply</a>
 </div>
 </nav>
@@ -102,6 +108,7 @@ details[open] .faq-plus{transform:rotate(45deg)}
 <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px">
 <a href="#apply" class="metal-btn" style="text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; padding: 18px 36px">Apply for coaching</a>
 <a href="#coaching" class="ghost-btn" style="border: 1px solid #4A4A4A; color: #EFEFEF; text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; padding: 17px 36px">The coaching</a>
+<a href="../assessment/" class="ghost-btn" style="border: 1px solid #D7141A; color: #EFEFEF; text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; padding: 17px 36px">Free physique assessment</a>
 </div>
 </div>
 </div>
@@ -176,6 +183,21 @@ details[open] .faq-plus{transform:rotate(45deg)}
 </ol>
 <div style="margin-top: 56px; display: flex">
 <a href="#apply" class="metal-btn" style="text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; padding: 18px 36px">Apply now</a>
+</div>
+</div>
+</section>
+
+<section id="free-assessment" aria-labelledby="fa-h" style="background: #161616">
+<div class="fa" style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) 24px">
+<div class="fa-img"><img src="../assets/free-assessment.jpg" alt="Posing check with a natural bodybuilding athlete" loading="lazy"></div>
+<div class="fa-txt">
+<p style="margin: 0 0 24px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.3em; text-transform: uppercase; color: #9A9A9A">Not ready to apply yet?</p>
+<h2 id="fa-h" style="margin: 0; font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(44px, 6vw, 84px); line-height: 0.95; text-transform: uppercase">Free physique <span class="metal-text">assessment.</span></h2>
+<p style="margin: 28px 0 0; max-width: 560px; color: #BDBDBD; font-size: 19px">A free call where we go through your current physique, your strengths and weaknesses, and what you need to improve to be successful in your chosen category.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 40px">
+<a href="../assessment/#book" class="metal-btn" style="text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; padding: 18px 36px">Book your free call</a>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; color: #8E8E8E">Free. No commitment.</span>
+</div>
 </div>
 </div>
 </section>
